@@ -3,7 +3,7 @@
  * Plugin Name:       CMF App Banner
  * Plugin URI:        https://concertmusicfestival.com
  * Description:        Banner "Descarga la app" estilo Apple (con banner nativo en iPhone) + página smart link /descargar/ que envía a App Store o Google Play según el dispositivo. Para Concert Music Festival.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Polargate
  * Author URI:        https://concertmusicfestival.com
  * License:           GPL-2.0+
@@ -14,7 +14,7 @@
 
 if (!defined('ABSPATH')) { exit; } // No acceso directo
 
-define('CMF_BANNER_VER', '1.0.0');
+define('CMF_BANNER_VER', '1.1.0');
 define('CMF_BANNER_URL', plugin_dir_url(__FILE__));
 define('CMF_BANNER_PATH', plugin_dir_path(__FILE__));
 define('CMF_BANNER_OPTKEY', 'cmf_banner_options');
@@ -125,6 +125,9 @@ add_action('wp_footer', function () {
         'data-show-on'     => esc_attr($o['show_on']),
         'data-dismiss-days'=> esc_attr($o['dismiss_days']),
         'data-ios-native'  => $o['ios_native'] ? 'true' : 'false',
+        'data-ios'         => esc_url(cmf_banner_ios_url($o)),
+        'data-android'     => esc_url(cmf_banner_android_url($o)),
+        'data-desktop-mode'=> 'modal', // en ordenador: pop-up con QR (no la pagina)
     );
     $out = '<script';
     foreach ($attrs as $k => $v) { $out .= ' ' . $k . '="' . $v . '"'; }
